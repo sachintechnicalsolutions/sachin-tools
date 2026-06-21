@@ -1,34 +1,80 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Sachin Technical Solutions</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR Code Generator</title>
+
 <style>
 body{
 font-family:Arial,sans-serif;
 text-align:center;
 padding:20px;
+background:#f5f5f5;
 }
-h1{
-color:#ff6600;
-}
-.box{
+
+.container{
 max-width:500px;
 margin:auto;
+background:white;
 padding:20px;
-border:1px solid #ddd;
 border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+input{
+width:90%;
+padding:12px;
+margin:10px 0;
+}
+
+button{
+padding:12px 20px;
+cursor:pointer;
+}
+
+img{
+margin-top:20px;
+max-width:250px;
 }
 </style>
+
 </head>
+
 <body>
+
+<div class="container">
 
 <h1>Sachin Technical Solutions</h1>
 
-<div class="box">
 <h2>QR Code Generator</h2>
-<p>Coming Soon</p>
+
+<input type="text" id="text"
+placeholder="Enter URL or Text">
+
+<br>
+
+<button onclick="generateQR()">
+Generate QR Code
+</button>
+
+<br>
+
+<img id="qr">
+
 </div>
+
+<script>
+function generateQR(){
+
+let text =
+document.getElementById("text").value;
+
+document.getElementById("qr").src =
+"https://api.qrserver.com/v1/create-qr-code/?size=250x250&data="
++ encodeURIComponent(text);
+
+}
+</script>
 
 </body>
 </html>
